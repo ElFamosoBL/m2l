@@ -1,0 +1,22 @@
+<?php
+
+//if (isset($_SESSION['login']) && $_SESSION['login'] && $_SESSION['statut'] == "salarie") {
+    if(isset($_SESSION['identification'])) {
+    $lesBulletins = BulletinDAO::getBulletinsContrat($_SESSION['identification']->getIdUser());
+
+     if (isset($_SESSION['identification']) && $_SESSION['identification']->getStatut() == 'ResponsableRH') {
+        $lesBulletins = BulletinDAO::getAllBulletin();
+    
+    }
+   
+
+    
+}else{
+
+}
+// else {
+//     $_SESSION['m2lMP'] = "accueil";
+//     header("location: index.php");
+// }
+require_once 'vue/vueBulletin.php';
+?>
